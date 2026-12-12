@@ -89,7 +89,13 @@ button {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 14px;
+}
+
+@media (min-width: 400px) {
+  .container {
+    padding: 0 20px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -112,7 +118,7 @@ button {
   background-color: var(--bg-dark);
   color: var(--ink-on-dark);
   border-bottom: 1px solid var(--border-dark);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .demo-bar-inner {
@@ -120,8 +126,9 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  padding: 8px 0;
+  gap: 4px 16px;
+  padding-top: 6px;
+  padding-bottom: 6px;
 }
 
 .demo-bar-text {
@@ -129,6 +136,7 @@ button {
   align-items: center;
   gap: 8px;
   color: var(--ink-on-dark-muted);
+  line-height: 1.4;
 }
 
 .demo-dot {
@@ -144,9 +152,10 @@ button {
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
-  min-height: 36px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
 }
 
 .demo-bar-link:hover {
@@ -158,7 +167,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(247, 245, 240, 0.94);
+  background-color: rgba(247, 245, 240, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -167,20 +176,23 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 68px;
+  gap: 8px;
+  min-height: 64px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   min-height: 44px;
+  min-width: 0;
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: var(--radius-control);
   background-color: var(--bg-dark);
   color: var(--ink-on-dark);
@@ -193,17 +205,46 @@ button {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
+  min-width: 0;
 }
 
 .brand-name {
   font-weight: 600;
-  font-size: 15px;
+  font-size: 13.5px;
   color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .brand-tag {
+  display: none;
   font-size: 12px;
   color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 400px) {
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 520px) {
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-tag {
+    display: block;
+  }
 }
 
 .desktop-nav {
@@ -227,7 +268,8 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 /* Bilingual Toggle */
@@ -244,12 +286,25 @@ button {
   border: none;
   background: transparent;
   color: var(--ink-secondary);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  min-height: 36px;
-  padding: 0 10px;
+  min-width: 38px;
+  min-height: 40px;
+  padding: 0 8px;
   border-radius: 6px;
   transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+@media (min-width: 400px) {
+  .header-actions {
+    gap: 8px;
+  }
+
+  .lang-btn {
+    font-size: 13px;
+    min-width: 42px;
+    padding: 0 10px;
+  }
 }
 
 .lang-btn.is-active {
@@ -328,10 +383,12 @@ button {
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 20px;
+  padding: 10px 18px;
   border-radius: var(--radius-control);
   font-size: 14px;
   font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
   border: 1px solid transparent;
   transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
 }
@@ -422,9 +479,26 @@ button {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 28px;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.hero-actions .btn {
+  width: 100%;
+}
+
+@media (min-width: 520px) {
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions .btn {
+    width: auto;
+  }
 }
 
 .hero-specs {
@@ -634,12 +708,28 @@ button {
 
 .filter-bar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   gap: 8px;
+  padding-bottom: 4px;
+}
+
+.filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .filter-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
 }
 
 .filter-btn {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border-radius: var(--radius-control);
   border: 1px solid var(--border-subtle);
@@ -647,6 +737,8 @@ button {
   color: var(--ink-secondary);
   font-size: 13px;
   font-weight: 500;
+  flex-shrink: 0;
+  white-space: nowrap;
   transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
@@ -798,6 +890,13 @@ button {
   transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
 }
 
+.select {
+  padding-right: 34px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
 .textarea {
   min-height: 92px;
   resize: vertical;
@@ -843,9 +942,17 @@ button {
 }
 
 .result-val {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--ink-on-dark);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+  .result-val {
+    font-size: 20px;
+  }
 }
 
 .result-highlight {
@@ -979,6 +1086,12 @@ button {
   color: var(--ink-primary);
 }
 
+a.info-val {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .agency-callout {
   background-color: var(--accent-soft);
   border: 1px solid rgba(140, 90, 50, 0.22);
@@ -1007,7 +1120,10 @@ button {
   gap: 10px;
   font-size: 13px;
   color: var(--ink-secondary);
+  min-height: 44px;
+  padding: 6px 0;
   margin: 4px 0;
+  cursor: pointer;
 }
 
 .consent-row input[type="checkbox"] {
@@ -1075,7 +1191,7 @@ button {
 .footer-links a {
   font-size: 14px;
   color: var(--ink-on-dark-muted);
-  min-height: 36px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
